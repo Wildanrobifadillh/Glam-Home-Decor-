@@ -152,30 +152,6 @@ function SaleListPage() {
   filters.saleStatus,
 ]);
 
-  const financialSales = useMemo(() => {
-  return filteredSales.filter(
-    (sale) => !["REJECTED", "CANCELLED"].includes(sale.status)
-  );
-}, [filteredSales]);
-
-const summary = useMemo(() => {
-  return {
-    saleCount: filteredSales.length,
-    totalAmount: financialSales.reduce(
-      (total, sale) => total + Number(sale.totalAmount || 0),
-      0
-    ),
-    totalPaidAmount: financialSales.reduce(
-      (total, sale) => total + Number(sale.paidAmount || 0),
-      0
-    ),
-    totalRemainingAmount: financialSales.reduce(
-      (total, sale) => total + Number(sale.remainingAmount || 0),
-      0
-    ),
-  };
-}, [filteredSales, financialSales]);
-
   const {
     currentPage,
     totalPages,
@@ -401,37 +377,6 @@ const summary = useMemo(() => {
     >
       {errorMessage ? <div className="page-error-alert">{errorMessage}</div> : null}
 
-      <div className="sale-list-summary-grid">
-        <SaleSummaryCard
-          tone="count"
-          label="Jumlah Transaksi"
-          value={summary.saleCount}
-          helper="Transaksi sesuai filter"
-        />
-
-        <SaleSummaryCard
-          tone="sales"
-          label="Total Penjualan"
-          value={formatCurrency(summary.totalAmount)}
-          helper="Akumulasi tagihan"
-        />
-
-        <SaleSummaryCard
-          tone="paid"
-          label="Total Dibayar"
-          value={formatCurrency(summary.totalPaidAmount)}
-          helper="Pembayaran tercatat"
-        />
-
-        <SaleSummaryCard
-          tone="remaining"
-          label="Sisa Piutang"
-          value={formatCurrency(summary.totalRemainingAmount)}
-          helper="Tagihan belum lunas"
-          danger={summary.totalRemainingAmount > 0}
-        />
-      </div>
-
       <Table
           className="sale-list-table"
           columns={columns}
@@ -450,16 +395,6 @@ const summary = useMemo(() => {
         onPageChange={setCurrentPage}
       />
     </ListPageLayout>
-  );
-}
-
-function SaleSummaryCard({ tone, label, value, helper, danger = false }) {
-  return (
-    <div className={`sale-summary-card sale-summary-card-${tone}`}>
-      <span>{label}</span>
-      <strong className={danger ? "text-danger" : ""}>{value}</strong>
-      <p>{helper}</p>
-    </div>
   );
 }
 
