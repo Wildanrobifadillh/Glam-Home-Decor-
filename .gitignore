@@ -41,5 +41,6 @@ backend/prisma/dev.db
 # Dokumen audit internal
 docs/AUDIT_PROGRESS.md
 docs/FIX_PLAN.md
+docs/DEPLOY_GUIDE.md
 
 backup/
